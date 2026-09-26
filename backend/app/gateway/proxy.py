@@ -15,6 +15,9 @@ from app.policy.engine import PolicyEngine
 from app.policy.models import PolicyAction
 from app.anonymization.pseudonymizer import Pseudonymizer, PIIPolicyBlockedException
 from app.response.depseudonymizer import DePseudonymizer
+from datetime import datetime, timezone
+from app.audit.models import AuditRecord
+from app.audit.logger import log_audit_record, compute_salted_hash
 
 
 class GatewayProxy:
@@ -69,6 +72,31 @@ class GatewayProxy:
             for entity in consolidated:
                 action = self.policy_engine.evaluate(entity)
                 entities_with_actions.append((entity, action))
+            # 6. Audit Logging (Zero-PII & Fail-Closed) (§2, §8)
+            request_id = f"req_{uuid.uuid4().hex[:12]}"
+            now = datetime.now(timezone.utc)
+            for entity, action in entities_with_actions:
+                val_hash = compute_salted_hash(entity.text_content, salt=session_id)
+                outcome = "BLOCKED" if action == PolicyAction.BLOCK else "FORWARDED"
+
+                audit_record = AuditRecord(
+                    request_id=request_id,
+                    session_id=session_id,
+                    client_id=client_id,
+                    timestamp=now,
+                    direction="inbound",
+                    entity_type=entity.entity_type,
+                    detector_source=entity.detector_source,
+                    confidence=entity.confidence,
+                    validation_status=getattr(entity.validation_status, "value", str(entity.validation_status)),
+                    offset_range=(entity.start_offset, entity.end_offset),
+                    policy_action=action.value,
+                    policy_version="v1.0.0",
+                    value_hash=val_hash,
+                    outcome=outcome,
+                )
+                log_audit_record(audit_record)
+
 
             # 6. Reversible Pseudonymization & Masking (§6)
             pseudonymizer = Pseudonymizer(session_id=session_id)

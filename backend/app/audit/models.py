@@ -20,6 +20,7 @@ class AuditRecord(BaseModel):
     offset_range: Tuple[int, int]
     policy_action: str
     policy_version: str
+    value_hash: Optional[str] = None
     response_classification: Optional[str] = None
     latency_ms: Optional[float] = None
     outcome: str

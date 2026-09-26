@@ -10,10 +10,12 @@ from pydantic import BaseModel
 from typing import Optional, Dict, Any, List
 
 from app.gateway.proxy import GatewayProxy
+from app.gateway.llm_client import LLMClient
 from app.anonymization.pseudonymizer import PIIPolicyBlockedException
 
 router = APIRouter()
 gateway = GatewayProxy()
+llm_client = LLMClient()
 
 
 class ChatMessage(BaseModel):
@@ -32,7 +34,7 @@ class ProxyChatRequest(BaseModel):
 class ProxyChatResponse(BaseModel):
     session_id: str
     sanitized_messages: List[ChatMessage]
-    simulated_response: Optional[str] = None
+    response: Optional[str] = None
     outcome: str = "FORWARDED"
 
 
@@ -40,7 +42,8 @@ class ProxyChatResponse(BaseModel):
 async def chat_completions(payload: ProxyChatRequest):
     """
     Main LLM proxy endpoint.
-    Pipeline: Normalization -> Multi-tier Detection -> Precedence Consolidation -> Policy -> Pseudonymization.
+    Pipeline: Normalization -> Multi-tier Detection -> Precedence Consolidation -> Policy -> Pseudonymization
+              -> LLM Forwarding -> Response Scanning -> Classification -> De-pseudonymization.
     """
     session_id = payload.session_id or str(uuid.uuid4())
     client_id = payload.client_id or "default_client"
@@ -48,6 +51,7 @@ async def chat_completions(payload: ProxyChatRequest):
     sanitized_messages: List[ChatMessage] = []
 
     try:
+        # Inbound pipeline
         for msg in payload.messages:
             if msg.role == "user":
                 sanitized_content = await gateway.process_inbound(
@@ -59,11 +63,23 @@ async def chat_completions(payload: ProxyChatRequest):
             else:
                 sanitized_messages.append(msg)
 
-        # In this milestone, return sanitized messages ready for LLM forwarding
+        # Forward sanitized messages across trust boundary to LLM
+        raw_llm_response = await llm_client.generate_completion(
+            messages=[{"role": m.role, "content": m.content} for m in sanitized_messages],
+            model=payload.model or "default",
+        )
+
+        # Outbound pipeline: scan response, classify, restore valid pseudonyms
+        final_response = await gateway.process_outbound(
+            session_id=session_id,
+            client_id=client_id,
+            llm_response_text=raw_llm_response,
+        )
+
         return ProxyChatResponse(
             session_id=session_id,
             sanitized_messages=sanitized_messages,
-            simulated_response="[PIIShield] Prompt sanitized and forwarded successfully.",
+            response=final_response,
             outcome="FORWARDED",
         )
 

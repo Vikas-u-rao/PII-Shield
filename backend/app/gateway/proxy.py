@@ -5,7 +5,10 @@ Follows PIIShield_Spec_v2.md §2, §5, §6, §7.
 """
 
 import uuid
-from typing import List, Tuple
+import re
+from typing import List, Tuple, Optional
+from datetime import datetime, timezone
+
 from app.detection.normalizer import normalize_text, map_span_to_original
 from app.detection.structured import detect_structured_entities
 from app.detection.presidio_pipeline import PresidioPipeline
@@ -15,7 +18,8 @@ from app.policy.engine import PolicyEngine
 from app.policy.models import PolicyAction
 from app.anonymization.pseudonymizer import Pseudonymizer, PIIPolicyBlockedException
 from app.response.depseudonymizer import DePseudonymizer
-from datetime import datetime, timezone
+from app.response.response_scanner import ResponseScanner
+from app.response.classifier import ResponseClassifier, ResponsePIICategory
 from app.audit.models import AuditRecord
 from app.audit.logger import log_audit_record, compute_salted_hash
 
@@ -26,6 +30,7 @@ class GatewayProxy:
     def __init__(self):
         self.presidio = PresidioPipeline()
         self.policy_engine = PolicyEngine()
+        self.response_scanner = ResponseScanner()
 
     async def process_inbound(self, session_id: str, client_id: str, prompt: str) -> str:
         """
@@ -111,19 +116,49 @@ class GatewayProxy:
             # Fail closed on any detection or transformation failure (§2)
             raise RuntimeError(f"Gateway inbound fail-closed triggered: {str(exc)}") from exc
 
-    async def process_outbound(self, session_id: str, client_id: str, llm_response_text: str) -> str:
+    async def process_outbound(
+        self,
+        session_id: str,
+        client_id: str,
+        llm_response_text: str,
+        request_allowed_hashes: Optional[List[str]] = None,
+        request_masked_hashes: Optional[List[str]] = None,
+    ) -> str:
         """
         Executes outbound pipeline:
         Response Scanning -> Classification -> De-pseudonymization.
-        Fails closed on any exception (PIIShield_Spec_v2.md §2, §7).
+        Fails closed on any exception (PIIShield_Spec_v2.md §1, §2, §7).
         """
         if not llm_response_text:
             return llm_response_text
 
         try:
-            # Restore verified pseudonyms using Token Integrity Rule (§1, §7)
+            # 1. Response Detection & Scanning (§7: must happen BEFORE restoration)
+            detected_in_response = self.response_scanner.scan_response(llm_response_text)
+
+            # 2. Response PII Classification (§1)
+            classifier = ResponseClassifier(session_id=session_id)
+            # Find active tokens in response
+            active_tokens = re.findall(r"⟦PII_[A-Z_]+_\d{2}⟧", llm_response_text)
+
+            for entity in detected_in_response:
+                category = classifier.classify_entity(
+                    entity=entity,
+                    request_allowed_hashes=request_allowed_hashes or [],
+                    request_masked_hashes=request_masked_hashes or [],
+                    active_tokens=active_tokens,
+                )
+                if category == ResponsePIICategory.UNEXPECTED_ORIGINAL_REFLECTION:
+                    raise PIIPolicyBlockedException(
+                        f"Outbound leak detected: unexpected reflection of sensitive entity '{entity.entity_type}'."
+                    )
+
+            # 3. Known Pseudonym Restoration (§7: Restore verified pseudonyms last)
             depseudonymizer = DePseudonymizer(session_id=session_id)
             restored_text = depseudonymizer.restore_pseudonyms(llm_response_text)
             return restored_text
+
+        except PIIPolicyBlockedException:
+            raise
         except Exception as exc:
             raise RuntimeError(f"Gateway outbound fail-closed triggered: {str(exc)}") from exc

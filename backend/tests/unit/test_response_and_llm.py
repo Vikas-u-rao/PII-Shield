@@ -111,3 +111,50 @@ def test_response_scanner_detects_entities():
 
     types = {e.entity_type for e in entities}
     assert "PAN" in types
+
+
+# -----------------------------------------------------------------------------
+# 5. Response-Side Policy Enforcement for Generated PII (§1)
+# -----------------------------------------------------------------------------
+def test_response_generated_pii_classified_correctly():
+    """Newly generated PII in response must be detected, classified, and policed."""
+    classifier = ResponseClassifier(session_id="session_resp_policy")
+
+    # A phone number that was NOT in the original request
+    new_phone = RawDetectedEntity(
+        entity_type="PHONE_NUMBER",
+        start_offset=0,
+        end_offset=10,
+        text_content="9123456789",
+        detector_source="regex",
+        confidence=0.9,
+        tier=DetectorTier.TIER_2_HIGH_CONF_STRUCTURED,
+    )
+    category = classifier.classify_entity(
+        entity=new_phone,
+        request_allowed_hashes=[],
+        request_masked_hashes=[],
+        active_tokens=[],
+    )
+    # Should be classified as RESPONSE_GENERATED (not reflected, not hallucinated)
+    assert category == ResponsePIICategory.RESPONSE_GENERATED
+
+
+def test_outbound_blocks_generated_passport():
+    """Gateway outbound must block response containing newly generated PASSPORT (BLOCK policy)."""
+    from app.gateway.proxy import GatewayProxy
+    from app.anonymization.pseudonymizer import PIIPolicyBlockedException
+
+    gateway = GatewayProxy()
+
+    # Response contains a passport-format string not in the original request
+    async def _test():
+        with pytest.raises((PIIPolicyBlockedException, RuntimeError)):
+            await gateway.process_outbound(
+                session_id="outbound_test_session",
+                client_id="test_client",
+                llm_response_text="Please send your passport A1234567 for verification.",
+            )
+
+    asyncio.run(_test())
+

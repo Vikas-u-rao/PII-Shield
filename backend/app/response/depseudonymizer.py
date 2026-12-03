@@ -25,22 +25,34 @@ class DePseudonymizer:
         Validates placeholder exact match against active session lookup table.
         Restores raw PII values.
         Fails closed on lookup read failure or expired session (PIIShield_Spec_v2.md §2, §26.3).
+        Blocks the ENTIRE response if any token fails lookup — partial restoration is not allowed.
         """
         if not response_text:
             return response_text
 
-        def replace_token(match: re.Match) -> str:
-            token = match.group(0)
-            # Token Integrity Rule (PIIShield_Spec_v2.md §1):
-            # Only restore if token exists in the active session's lookup table.
-            raw_value = self.store.retrieve_raw_value(self.session_id, token)
-            if raw_value is not None:
-                return raw_value
-            # If not in session lookup, treat as newly generated text, never restore!
-            return token
-
         try:
+            # First pass: verify ALL tokens can be restored before modifying anything.
+            # §26.3: "Returning a response with some tokens restored and others silently
+            # left as placeholders is a worse failure mode than a clean retry."
+            tokens_found = TOKEN_PATTERN.findall(response_text)
+            resolutions: dict[str, str] = {}
+            for token in tokens_found:
+                raw_value = self.store.retrieve_raw_value(self.session_id, token)
+                if raw_value is None:
+                    # §26.3: Block entire response on any lookup failure
+                    raise RuntimeError(
+                        f"De-pseudonymization lookup failed for token '{token}' in session "
+                        f"'{self.session_id}' — blocking entire response per §26.3. "
+                        f"Token may be expired, from a different session, or mangled by the LLM."
+                    )
+                resolutions[token] = raw_value
+
+            # Second pass: all tokens verified — perform atomic replacement
+            def replace_token(match: re.Match) -> str:
+                return resolutions[match.group(0)]
+
             return TOKEN_PATTERN.sub(replace_token, response_text)
+
         except Exception as exc:
-            # Fail closed on any restoration failure (§2)
+            # Fail closed on any restoration failure (§2, §26.3)
             raise RuntimeError(f"De-pseudonymization failed closed: {str(exc)}") from exc

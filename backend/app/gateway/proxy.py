@@ -103,7 +103,7 @@ class GatewayProxy:
                 log_audit_record(audit_record)
 
 
-            # 6. Reversible Pseudonymization & Masking (§6)
+            # 7. Reversible Pseudonymization & Masking (§6)
             pseudonymizer = Pseudonymizer(session_id=session_id)
             transformed_prompt = pseudonymizer.transform(prompt, entities_with_actions)
 
@@ -126,7 +126,7 @@ class GatewayProxy:
     ) -> str:
         """
         Executes outbound pipeline:
-        Response Scanning -> Classification -> De-pseudonymization.
+        Response Scanning -> Classification -> Response Policy -> De-pseudonymization.
         Fails closed on any exception (PIIShield_Spec_v2.md §1, §2, §7).
         """
         if not llm_response_text:
@@ -141,6 +141,9 @@ class GatewayProxy:
             # Find active tokens in response
             active_tokens = re.findall(r"⟦PII_[A-Z_]+_\d{2}⟧", llm_response_text)
 
+            # Collect entities that need response-side policy enforcement (§1)
+            entities_to_mask: List[Tuple[RawDetectedEntity, PolicyAction]] = []
+
             for entity in detected_in_response:
                 category = classifier.classify_entity(
                     entity=entity,
@@ -148,14 +151,49 @@ class GatewayProxy:
                     request_masked_hashes=request_masked_hashes or [],
                     active_tokens=active_tokens,
                 )
+
                 if category == ResponsePIICategory.UNEXPECTED_ORIGINAL_REFLECTION:
+                    # Unexpected reflection of sensitive entity — block entire response
                     raise PIIPolicyBlockedException(
                         f"Outbound leak detected: unexpected reflection of sensitive entity '{entity.entity_type}'."
                     )
+                elif category in (
+                    ResponsePIICategory.RESPONSE_GENERATED,
+                    ResponsePIICategory.RESPONSE_GENERATED_HALLUCINATED,
+                ):
+                    # §1: "Apply the same policy the entity type would get on request-side"
+                    # Hallucinated PII: "Treat conservatively — mask/block as if real"
+                    response_action = self.policy_engine.evaluate(entity)
+                    if response_action == PolicyAction.BLOCK:
+                        raise PIIPolicyBlockedException(
+                            f"Outbound block: response contains newly generated '{entity.entity_type}' "
+                            f"with BLOCK policy."
+                        )
+                    elif response_action in (PolicyAction.MASK, PolicyAction.PSEUDONYMIZE):
+                        # Mask in response (pseudonymization is not meaningful on the response side
+                        # since there is no session mapping to create — treat as MASK)
+                        entities_to_mask.append((entity, PolicyAction.MASK))
 
-            # 3. Known Pseudonym Restoration (§7: Restore verified pseudonyms last)
+            # 3. Apply response-side masking to newly-generated / hallucinated PII
+            response_text = llm_response_text
+            if entities_to_mask:
+                from app.anonymization.pseudonymizer import mask_entity_value
+                # Sort by start_offset descending to avoid offset shifts
+                sorted_masks = sorted(
+                    entities_to_mask,
+                    key=lambda x: x[0].start_offset,
+                    reverse=True,
+                )
+                for entity, _action in sorted_masks:
+                    start = entity.start_offset
+                    end = entity.end_offset
+                    raw_val = response_text[start:end]
+                    masked = mask_entity_value(entity.entity_type, raw_val)
+                    response_text = response_text[:start] + masked + response_text[end:]
+
+            # 4. Known Pseudonym Restoration (§7: Restore verified pseudonyms last)
             depseudonymizer = DePseudonymizer(session_id=session_id)
-            restored_text = depseudonymizer.restore_pseudonyms(llm_response_text)
+            restored_text = depseudonymizer.restore_pseudonyms(response_text)
             return restored_text
 
         except PIIPolicyBlockedException:

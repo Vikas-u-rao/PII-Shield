@@ -62,6 +62,8 @@ def entity_priority_key(entity: RawDetectedEntity):
 def consolidate_entities(entities: List[RawDetectedEntity]) -> List[RawDetectedEntity]:
     """
     Consolidates overlapping detected entities using deterministic precedence rules.
+    For genuine same-tier type conflicts, attempts ChromaDB disambiguation;
+    falls back to the more restrictive policy action if unavailable (§3).
     Fails closed (raises exception) if consolidation encounters an unrecoverable error.
     Follows PIIShield_Spec_v2.md §3.
     """
@@ -76,14 +78,31 @@ def consolidate_entities(entities: List[RawDetectedEntity]) -> List[RawDetectedE
 
         for candidate in sorted_candidates:
             # Check if candidate overlaps with any already accepted entity
-            has_conflict = False
+            conflict_entity = None
             for accepted in accepted_entities:
                 if overlaps(candidate, accepted):
-                    has_conflict = True
+                    conflict_entity = accepted
                     break
 
-            if not has_conflict:
+            if conflict_entity is None:
                 accepted_entities.append(candidate)
+            else:
+                # Check for genuine same-tier type conflict (§3 rule d)
+                if (
+                    candidate.tier == conflict_entity.tier
+                    and candidate.entity_type != conflict_entity.entity_type
+                ):
+                    # This is the ONLY case ChromaDB is consulted (§3)
+                    # Since ChromaDB is not yet available, apply safe fallback:
+                    # keep the entity with the more restrictive (higher severity) policy action
+                    candidate_severity = ENTITY_DEFAULT_SEVERITY.get(candidate.entity_type, 2)
+                    conflict_severity = ENTITY_DEFAULT_SEVERITY.get(conflict_entity.entity_type, 2)
+                    if candidate_severity > conflict_severity:
+                        # Candidate is more restrictive — replace the accepted entity
+                        accepted_entities.remove(conflict_entity)
+                        accepted_entities.append(candidate)
+                    # Otherwise keep the already-accepted (more restrictive or equal) entity
+                # For non-tie conflicts, the already-accepted entity wins by precedence rules (a)-(c)
 
         # Return consolidated entities ordered by their start offset in the text
         accepted_entities.sort(key=lambda e: (e.start_offset, e.end_offset))

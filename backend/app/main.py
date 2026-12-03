@@ -1,13 +1,17 @@
-"""
-PIIShield FastAPI Application Entrypoint
-"""
+from dotenv import load_dotenv
+load_dotenv()
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.db.database import Base, engine
+from app.db import models  # Ensure all SQLAlchemy models are registered
 from app.api.routes_proxy import router as proxy_router
 from app.api.routes_admin import router as admin_router
 from app.api.routes_analytics import router as analytics_router
+
+# Auto-create tables on startup (especially helpful for local sqlite development)
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="PIIShield API",

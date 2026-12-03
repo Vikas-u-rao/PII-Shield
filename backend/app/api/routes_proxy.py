@@ -34,6 +34,7 @@ class ProxyChatRequest(BaseModel):
 class ProxyChatResponse(BaseModel):
     session_id: str
     sanitized_messages: List[ChatMessage]
+    raw_llm_response: Optional[str] = None
     response: Optional[str] = None
     outcome: str = "FORWARDED"
 
@@ -79,6 +80,7 @@ async def chat_completions(payload: ProxyChatRequest):
         return ProxyChatResponse(
             session_id=session_id,
             sanitized_messages=sanitized_messages,
+            raw_llm_response=raw_llm_response,
             response=final_response,
             outcome="FORWARDED",
         )

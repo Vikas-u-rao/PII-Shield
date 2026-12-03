@@ -48,6 +48,10 @@ def is_verhoeff_valid(number_str: str) -> bool:
     return c == 0
 
 
+# Verhoeff inverse table (used for check digit generation)
+VERHOEFF_INV = [0, 4, 3, 2, 1, 5, 6, 7, 8, 9]
+
+
 def generate_verhoeff_digit(number_str: str) -> int:
     """Generates the Verhoeff checksum check digit for a given numerical string."""
     clean_num = re.sub(r"[\s\-]", "", number_str)
@@ -105,8 +109,8 @@ def validate_pan_structure(pan_number: str) -> bool:
 # -----------------------------------------------------------------------------
 # Structured Regex Patterns
 # -----------------------------------------------------------------------------
-# Aadhaar regex (allowing optional spaces or hyphens every 4 digits)
-AADHAAR_PATTERN = re.compile(r"\b[2-9]\d{3}[\s\-]?\d{4}[\s\-]?\d{4}\b")
+# Aadhaar regex (allowing optional spaces or hyphens every 4 digits, bounded to 12 digits strictly)
+AADHAAR_PATTERN = re.compile(r"(?<!\d)(?<![\d][\s\-])[2-9]\d{3}[\s\-]?\d{4}[\s\-]?\d{4}(?![\s\-]?\d)")
 
 # PAN card regex
 PAN_PATTERN = re.compile(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b")
@@ -117,8 +121,8 @@ PASSPORT_IN_PATTERN = re.compile(r"\b[A-PR-WYa-pr-wy][1-9]\d{6}\b")
 # Voter ID (EPIC): 3 letters followed by 7 digits
 VOTER_ID_PATTERN = re.compile(r"\b[A-Z]{3}[0-9]{7}\b", re.IGNORECASE)
 
-# Indian Mobile Phone: +91 or 0 prefix followed by 10 digits starting 6-9
-PHONE_IN_PATTERN = re.compile(r"(?:\+91[\-\s]?|0)?[6-9]\d{9}\b")
+# Indian Mobile Phone: +91 or 0 prefix followed by 10 digits starting 6-9 (optional separator)
+PHONE_IN_PATTERN = re.compile(r"(?:\+91[\-\s]?|0)?[6-9]\d{4}[\-\s]?\d{5}\b")
 
 # Indian Vehicle Registration (e.g., KA01AB1234 or DL-3C-AB-1234)
 VEHICLE_RC_PATTERN = re.compile(

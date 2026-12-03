@@ -228,10 +228,10 @@ def test_pseudonymization_and_depseudonymization():
     restored = depseudonymizer.restore_pseudonyms(f"AI response mentioning ⟦PII_PHONE_NUMBER_01⟧.")
     assert "9876543210" in restored
 
-    # Fake placeholder not in session lookup must NOT be restored (Token-integrity invariant)
+    # Fake placeholder not in session lookup must BLOCK entire response (§26.3)
     fake_token_response = "AI response mentioning ⟦PII_PHONE_NUMBER_99⟧."
-    restored_fake = depseudonymizer.restore_pseudonyms(fake_token_response)
-    assert "⟦PII_PHONE_NUMBER_99⟧" in restored_fake  # Left unrestored
+    with pytest.raises(RuntimeError, match="De-pseudonymization lookup failed"):
+        depseudonymizer.restore_pseudonyms(fake_token_response)
 
 
 def test_policy_block_fails_closed():
@@ -252,3 +252,147 @@ def test_policy_block_fails_closed():
     # Policy action BLOCK must raise exception and fail closed
     with pytest.raises(PIIPolicyBlockedException):
         pseudonymizer.transform(text, [(passport_entity, PolicyAction.BLOCK)])
+
+
+# -----------------------------------------------------------------------------
+# 6. Repeated Pseudonymization — Same Entity → Same Token (Regression #8)
+# -----------------------------------------------------------------------------
+def test_repeated_pseudonymization_same_token():
+    """Same entity value in the same session must always receive the same placeholder token."""
+    store = EncryptedSessionStore()
+    session_id = "test_repeat_session"
+    pseudonymizer = Pseudonymizer(session_id=session_id, session_store=store)
+
+    # First occurrence
+    text_1 = "Call 9876543210 please."
+    phone_1 = RawDetectedEntity(
+        entity_type="PHONE_NUMBER",
+        start_offset=5,
+        end_offset=15,
+        text_content="9876543210",
+        detector_source="regex",
+        confidence=0.9,
+        tier=DetectorTier.TIER_2_HIGH_CONF_STRUCTURED,
+    )
+    result_1 = pseudonymizer.transform(text_1, [(phone_1, PolicyAction.PSEUDONYMIZE)])
+
+    # Second occurrence of the same value
+    text_2 = "Also reach 9876543210 after lunch."
+    phone_2 = RawDetectedEntity(
+        entity_type="PHONE_NUMBER",
+        start_offset=11,
+        end_offset=21,
+        text_content="9876543210",
+        detector_source="regex",
+        confidence=0.9,
+        tier=DetectorTier.TIER_2_HIGH_CONF_STRUCTURED,
+    )
+    result_2 = pseudonymizer.transform(text_2, [(phone_2, PolicyAction.PSEUDONYMIZE)])
+
+    # Both must use the SAME token (referential coherence per §6)
+    assert "⟦PII_PHONE_NUMBER_01⟧" in result_1
+    assert "⟦PII_PHONE_NUMBER_01⟧" in result_2
+
+    # A different entity value must get a DIFFERENT token
+    text_3 = "Or try 8765432109 instead."
+    phone_3 = RawDetectedEntity(
+        entity_type="PHONE_NUMBER",
+        start_offset=7,
+        end_offset=17,
+        text_content="8765432109",
+        detector_source="regex",
+        confidence=0.9,
+        tier=DetectorTier.TIER_2_HIGH_CONF_STRUCTURED,
+    )
+    result_3 = pseudonymizer.transform(text_3, [(phone_3, PolicyAction.PSEUDONYMIZE)])
+    assert "⟦PII_PHONE_NUMBER_02⟧" in result_3
+
+
+# -----------------------------------------------------------------------------
+# 7. Session Expiry — TTL Purge & Post-Expiry Inaccessibility (Regression #10)
+# -----------------------------------------------------------------------------
+def test_session_expiry_ttl_purge():
+    """Expired session tokens must be inaccessible even if they match the reserved namespace."""
+    from datetime import datetime, timedelta, timezone
+
+    store = EncryptedSessionStore()
+    session_id = "test_expiry_session"
+
+    # Store a mapping that expires in the past
+    already_expired = datetime.now(timezone.utc) - timedelta(minutes=5)
+    store.store_mapping(
+        session_id=session_id,
+        token="⟦PII_PERSON_01⟧",
+        entity_type="PERSON",
+        raw_value="Alice Smith",
+        expires_at=already_expired,
+    )
+
+    # Retrieval must return None (token expired)
+    result = store.retrieve_raw_value(session_id, "⟦PII_PERSON_01⟧")
+    assert result is None
+
+    # Purge should clean up expired sessions
+    store.store_mapping(
+        session_id=session_id,
+        token="⟦PII_PERSON_02⟧",
+        entity_type="PERSON",
+        raw_value="Bob Jones",
+        expires_at=already_expired,
+    )
+    purged = store.purge_expired_sessions()
+    assert purged >= 1
+
+
+# -----------------------------------------------------------------------------
+# 8. Detection Failure → Request Blocked (Regression #11)
+# -----------------------------------------------------------------------------
+def test_detection_failure_blocks_request():
+    """If the detection stage raises an exception, the gateway must fail closed."""
+    from unittest.mock import patch, MagicMock
+    from app.gateway.proxy import GatewayProxy
+    import asyncio
+
+    gateway = GatewayProxy()
+
+    # Patch structured detection to simulate a crash
+    with patch(
+        "app.gateway.proxy.detect_structured_entities",
+        side_effect=RuntimeError("Simulated detector crash"),
+    ):
+        with pytest.raises(RuntimeError, match="Gateway inbound fail-closed triggered"):
+            asyncio.run(
+                gateway.process_inbound(
+                    session_id="crash_session",
+                    client_id="test_client",
+                    prompt="Test prompt with 9876543210",
+                )
+            )
+
+
+# -----------------------------------------------------------------------------
+# 9. Policy Engine Failure → Request Blocked (Regression #12)
+# -----------------------------------------------------------------------------
+def test_policy_engine_failure_blocks_request():
+    """If the policy engine raises an exception, the gateway must fail closed."""
+    from unittest.mock import patch
+    from app.gateway.proxy import GatewayProxy
+    import asyncio
+
+    gateway = GatewayProxy()
+
+    # Patch the policy engine evaluate to crash
+    with patch.object(
+        gateway.policy_engine,
+        "evaluate",
+        side_effect=RuntimeError("Simulated policy engine crash"),
+    ):
+        with pytest.raises(RuntimeError, match="Gateway inbound fail-closed triggered"):
+            asyncio.run(
+                gateway.process_inbound(
+                    session_id="policy_crash_session",
+                    client_id="test_client",
+                    prompt="My email is test@example.com",
+                )
+            )
+

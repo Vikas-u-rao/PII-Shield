@@ -1,0 +1,4017 @@
+[
+  {
+    "id": "eval_0116",
+    "domain": "ecommerce_inventory",
+    "text": "Error debug code CFQDB6464H returned by API gateway server.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0010",
+    "domain": "identity",
+    "text": "Tax deduction records reference citizen Aadhaar 8532 8710 1223 for subsidy transfer.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "8532 8710 1223",
+        "start": 48,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0239",
+    "domain": "communication",
+    "text": "Password reset link has been dispatched to rajesh.kumar47@outlook.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "rajesh.kumar47@outlook.com",
+        "start": 43,
+        "end": 69,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0192",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 0756 2636 8977.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0182",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 1473 2104 6969.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0163",
+    "domain": "banking_payments",
+    "text": "Auto-debit setup requested on credit card 5424 7722 1704 3034 for monthly insurance.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5424 7722 1704 3034",
+        "start": 42,
+        "end": 61,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0044",
+    "domain": "logistics_and_ops",
+    "text": "Your order shipment tracking number is 7763 2016 3289. Track on courier portal.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0326",
+    "domain": "general_technical",
+    "text": "Explain the difference between synchronous and asynchronous execution in Node.js. (Query variation 31)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0283",
+    "domain": "travel_identity",
+    "text": "Visa processing application submitted with Indian Passport J2918255.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "J2918255",
+        "start": 59,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0205",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone +91-67426-84145.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-67426-84145",
+        "start": 53,
+        "end": 68,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0063",
+    "domain": "logistics_and_ops",
+    "text": "B2B GST invoice document reference number: 8498 9413 4359.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0169",
+    "domain": "banking_payments",
+    "text": "Auto-debit setup requested on credit card 5424 5569 0927 5578 for monthly insurance.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5424 5569 0927 5578",
+        "start": 42,
+        "end": 61,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0183",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 5953 2787 7471.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0195",
+    "domain": "manufacturing_serials",
+    "text": "Telecommunications optic fiber serial unit ID: 8901 3757 5844 1980.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0299",
+    "domain": "general_technical",
+    "text": "What are the primary differences between SQL and NoSQL database architectures?",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0013",
+    "domain": "identity",
+    "text": "Tax deduction records reference citizen Aadhaar 4814 8932 5284 for subsidy transfer.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "4814 8932 5284",
+        "start": 48,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0261",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to neha.reddy27@outlook.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "neha.reddy27@outlook.com",
+        "start": 42,
+        "end": 66,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0314",
+    "domain": "general_technical",
+    "text": "What are the primary differences between SQL and NoSQL database architectures? (Query variation 19)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0329",
+    "domain": "general_technical",
+    "text": "What are the primary differences between SQL and NoSQL database architectures? (Query variation 34)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0269",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to neha.reddy66@tcs.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "neha.reddy66@tcs.com",
+        "start": 42,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0208",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number 7587139718.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "7587139718",
+        "start": 40,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0115",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code OZJWI4109D arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0238",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at amit.patel97@tcs.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "amit.patel97@tcs.com",
+        "start": 52,
+        "end": 72,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0212",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number +91-68251-28682.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-68251-28682",
+        "start": 40,
+        "end": 55,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0096",
+    "domain": "finance_tax",
+    "text": "Client permanent account number OUECT7267T recorded for mutual fund KYC.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "OUECT7267T",
+        "start": 32,
+        "end": 42,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0244",
+    "domain": "communication",
+    "text": "Send the loan approval sanction letter to amit.patel44@infosys.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "amit.patel44@infosys.com",
+        "start": 42,
+        "end": 66,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0038",
+    "domain": "logistics_and_ops",
+    "text": "Bank internal audit batch ID 6698 1693 4062 scheduled for reconciliation.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0311",
+    "domain": "general_technical",
+    "text": "Explain the difference between synchronous and asynchronous execution in Node.js. (Query variation 16)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0291",
+    "domain": "travel_identity",
+    "text": "Visa processing application submitted with Indian Passport R8219034.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "R8219034",
+        "start": 59,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0245",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at priya.sharma33@gmail.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "priya.sharma33@gmail.com",
+        "start": 52,
+        "end": 76,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0147",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 4532 3778 8925 5460.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 3778 8925 5460",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0160",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 5424 2460 9539 6210.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5424 2460 9539 6210",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0284",
+    "domain": "travel_identity",
+    "text": "Foreign remittance form requires passport identification R2478596.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "R2478596",
+        "start": 57,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0105",
+    "domain": "finance_tax",
+    "text": "Client permanent account number EDOTQ9221I recorded for mutual fund KYC.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "EDOTQ9221I",
+        "start": 32,
+        "end": 42,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0247",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to rajesh.kumar21@gmail.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "rajesh.kumar21@gmail.com",
+        "start": 42,
+        "end": 66,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0218",
+    "domain": "telecom_contact",
+    "text": "Customer support executive can reach me on +91-86624-62873.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-86624-62873",
+        "start": 43,
+        "end": 58,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0097",
+    "domain": "finance_tax",
+    "text": "For high value transaction, submit PAN card MPGAO5183V as required by Income Tax.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "MPGAO5183V",
+        "start": 44,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0130",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: JPFZH2773L.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0241",
+    "domain": "communication",
+    "text": "Password reset link has been dispatched to priya.sharma91@wipro.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "priya.sharma91@wipro.com",
+        "start": 43,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0290",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport E4688767 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "E4688767",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0030",
+    "domain": "identity",
+    "text": "Patient presented Aadhaar 3824 4935 3483 at hospital admission desk.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "3824 4935 3483",
+        "start": 26,
+        "end": 40,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0341",
+    "domain": "general_technical",
+    "text": "Explain the difference between synchronous and asynchronous execution in Node.js. (Query variation 46)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0281",
+    "domain": "travel_identity",
+    "text": "Visa processing application submitted with Indian Passport P8362266.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "P8362266",
+        "start": 59,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0041",
+    "domain": "logistics_and_ops",
+    "text": "Database migration sequence ID: 9044 3699 5778.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0120",
+    "domain": "ecommerce_inventory",
+    "text": "Product catalog SKU code PAGMX7897Q added to electronics inventory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0046",
+    "domain": "logistics_and_ops",
+    "text": "Warehouse container asset tag 9727 7434 8736 dispatched from Bangalore depot.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0017",
+    "domain": "identity",
+    "text": "Employee onboarding form submitted with Aadhaar 5150 9839 3015 by candidate.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "5150 9839 3015",
+        "start": 48,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0132",
+    "domain": "ecommerce_inventory",
+    "text": "Error debug code AHTUL1100F returned by API gateway server.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0153",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 5105 9473 8347 3597.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 9473 8347 3597",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0126",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code XKVWN2557K arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0028",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 3838 4251 3541 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "3838 4251 3541",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0287",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport M3866929 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "M3866929",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0117",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: UFVOS4538H.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0339",
+    "domain": "general_technical",
+    "text": "Explain the role of Docker containers in modern continuous integration pipelines. (Query variation 44)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0061",
+    "domain": "logistics_and_ops",
+    "text": "B2B GST invoice document reference number: 4634 9578 8568.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0080",
+    "domain": "finance_tax",
+    "text": "Demat account opening request received with PAN card OYLLD1472U.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "OYLLD1472U",
+        "start": 53,
+        "end": 63,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0057",
+    "domain": "logistics_and_ops",
+    "text": "B2B GST invoice document reference number: 8262 8498 7767.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0047",
+    "domain": "logistics_and_ops",
+    "text": "Database migration sequence ID: 2434 5581 2233.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0187",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 1655 8523 9869.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0091",
+    "domain": "finance_tax",
+    "text": "Demat account opening request received with PAN card UGQBU2315K.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "UGQBU2315K",
+        "start": 53,
+        "end": 63,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0050",
+    "domain": "logistics_and_ops",
+    "text": "Warehouse container asset tag 4467 0656 2726 dispatched from Bangalore depot.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0321",
+    "domain": "general_technical",
+    "text": "Describe the TCP three-way handshake process including SYN, SYN-ACK, and ACK flags. (Query variation 26)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0256",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at vikram.rao90@tcs.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "vikram.rao90@tcs.com",
+        "start": 52,
+        "end": 72,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0260",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at vikram.rao52@wipro.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "vikram.rao52@wipro.com",
+        "start": 52,
+        "end": 74,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0203",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone 08161227530 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "08161227530",
+        "start": 45,
+        "end": 56,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0139",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 5105 0607 1596 9660.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 0607 1596 9660",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0258",
+    "domain": "communication",
+    "text": "Send the loan approval sanction letter to rajesh.kumar48@tcs.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "rajesh.kumar48@tcs.com",
+        "start": 42,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0279",
+    "domain": "travel_identity",
+    "text": "Foreign remittance form requires passport identification R6140105.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "R6140105",
+        "start": 57,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0135",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code EQRRO7947P arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0242",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to neha.reddy50@wipro.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "neha.reddy50@wipro.com",
+        "start": 42,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0021",
+    "domain": "banking",
+    "text": "Please update my bank KYC with Aadhaar number 9262 4731 7815 for verification.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "9262 4731 7815",
+        "start": 46,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0074",
+    "domain": "finance_tax",
+    "text": "Client permanent account number OTEJU8245I recorded for mutual fund KYC.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "OTEJU8245I",
+        "start": 32,
+        "end": 42,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0263",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at amit.patel32@infosys.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "amit.patel32@infosys.com",
+        "start": 52,
+        "end": 76,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0325",
+    "domain": "general_technical",
+    "text": "What is the time complexity of quicksort in the worst case versus average case? (Query variation 30)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0016",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 8383 4657 8713 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "8383 4657 8713",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0246",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at amit.patel81@outlook.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "amit.patel81@outlook.com",
+        "start": 52,
+        "end": 76,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0089",
+    "domain": "finance_tax",
+    "text": "For high value transaction, submit PAN card MANGK2644O as required by Income Tax.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "MANGK2644O",
+        "start": 44,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0086",
+    "domain": "finance_tax",
+    "text": "Demat account opening request received with PAN card ZMDJP6654K.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "ZMDJP6654K",
+        "start": 53,
+        "end": 63,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0159",
+    "domain": "banking_payments",
+    "text": "Auto-debit setup requested on credit card 4111 3410 3697 1170 for monthly insurance.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 3410 3697 1170",
+        "start": 42,
+        "end": 61,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0107",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: MBTQV7511Z.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0216",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone +91-83959-95342 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-83959-95342",
+        "start": 45,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0015",
+    "domain": "identity",
+    "text": "Submit proof of identity using Aadhaar 3171 8227 8244 for new SIM connection.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "3171 8227 8244",
+        "start": 39,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0118",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: UUPRE3129R.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0012",
+    "domain": "identity",
+    "text": "Submit proof of identity using Aadhaar 3845 1462 7041 for new SIM connection.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "3845 1462 7041",
+        "start": 39,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0177",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 4143 8424 9814.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0125",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code NLUKU4522N arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0223",
+    "domain": "telecom_contact",
+    "text": "Customer support executive can reach me on +91-84458-77175.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-84458-77175",
+        "start": 43,
+        "end": 58,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0196",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 5240 4157 4738.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0103",
+    "domain": "finance_tax",
+    "text": "For high value transaction, submit PAN card QRSHU2591U as required by Income Tax.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "QRSHU2591U",
+        "start": 44,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0272",
+    "domain": "travel_identity",
+    "text": "Visa processing application submitted with Indian Passport W8968868.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "W8968868",
+        "start": 59,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0083",
+    "domain": "finance_tax",
+    "text": "Client permanent account number NHVLH8483R recorded for mutual fund KYC.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "NHVLH8483R",
+        "start": 32,
+        "end": 42,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0225",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone 07353693785 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "07353693785",
+        "start": 45,
+        "end": 56,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0084",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN JXNHC5526Y.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "JXNHC5526Y",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0280",
+    "domain": "travel_identity",
+    "text": "Foreign remittance form requires passport identification D3382825.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "D3382825",
+        "start": 57,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0297",
+    "domain": "general_technical",
+    "text": "Write a Python function to compute the shortest path using Dijkstra's algorithm.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0124",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code BHQUM9692J arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0042",
+    "domain": "logistics_and_ops",
+    "text": "Transaction reference code 4872 1489 5134 was generated for payment gateway.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0343",
+    "domain": "general_technical",
+    "text": "Summarize the main principles of the Digital Personal Data Protection Act 2023. (Query variation 48)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0298",
+    "domain": "general_technical",
+    "text": "Summarize the main principles of the Digital Personal Data Protection Act 2023.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0224",
+    "domain": "telecom_contact",
+    "text": "Customer support executive can reach me on 8609320489.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "8609320489",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0066",
+    "domain": "logistics_and_ops",
+    "text": "Bank internal audit batch ID 2902 2941 3185 scheduled for reconciliation.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0265",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at sunita.verma51@tcs.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "sunita.verma51@tcs.com",
+        "start": 52,
+        "end": 74,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0040",
+    "domain": "logistics_and_ops",
+    "text": "Warehouse container asset tag 7564 8236 6298 dispatched from Bangalore depot.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0111",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code XHKMB1609J arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0255",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to vikram.rao19@wipro.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "vikram.rao19@wipro.com",
+        "start": 42,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0335",
+    "domain": "general_technical",
+    "text": "What are the ACID guarantees in transactional relational database management systems? (Query variation 40)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0248",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to sunita.verma86@gmail.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "sunita.verma86@gmail.com",
+        "start": 42,
+        "end": 66,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0222",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone 6739363854 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "6739363854",
+        "start": 45,
+        "end": 55,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0069",
+    "domain": "logistics_and_ops",
+    "text": "Diagnostic blood test tube barcode ID 8974 0344 7134 processed in laboratory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0140",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 4532 6052 9751 6135.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 6052 9751 6135",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0011",
+    "domain": "identity",
+    "text": "Employee onboarding form submitted with Aadhaar 8916 6978 4805 by candidate.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "8916 6978 4805",
+        "start": 48,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0052",
+    "domain": "logistics_and_ops",
+    "text": "Database migration sequence ID: 6646 4170 8055.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0200",
+    "domain": "manufacturing_serials",
+    "text": "Telecommunications optic fiber serial unit ID: 8901 6206 7240 0496.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0331",
+    "domain": "general_technical",
+    "text": "Provide a recipe for authentic South Indian filter coffee with chicory ratio. (Query variation 36)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0054",
+    "domain": "logistics_and_ops",
+    "text": "B2B GST invoice document reference number: 4745 2991 2413.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0148",
+    "domain": "banking_payments",
+    "text": "Payment authorized using corporate Visa card 4111 9051 5186 4491.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 9051 5186 4491",
+        "start": 45,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0134",
+    "domain": "ecommerce_inventory",
+    "text": "Error debug code KIJUY2391B returned by API gateway server.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0092",
+    "domain": "finance_tax",
+    "text": "For high value transaction, submit PAN card JISLR1588T as required by Income Tax.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "JISLR1588T",
+        "start": 44,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0172",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 7271 5518 8448.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0288",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport P3782827 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "P3782827",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0317",
+    "domain": "general_technical",
+    "text": "Explain how the Verhoeff checksum algorithm uses dihedral group D5 permutation tables. (Query variation 22)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0289",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport E3579050 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "E3579050",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0308",
+    "domain": "general_technical",
+    "text": "Write an SQL query to find employees earning more than the department average salary.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0122",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code SXRSO1510B arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0008",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 7030 5641 3955 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "7030 5641 3955",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0119",
+    "domain": "ecommerce_inventory",
+    "text": "Error debug code UCWMA6869Z returned by API gateway server.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0006",
+    "domain": "identity",
+    "text": "Employee onboarding form submitted with Aadhaar 5164 7525 5344 by candidate.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "5164 7525 5344",
+        "start": 48,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0240",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to neha.reddy20@gmail.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "neha.reddy20@gmail.com",
+        "start": 42,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0300",
+    "domain": "general_technical",
+    "text": "How does transformer self-attention scale with context length?",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0201",
+    "domain": "telecom_contact",
+    "text": "Customer support executive can reach me on +91 8788728743.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91 8788728743",
+        "start": 43,
+        "end": 57,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0198",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 3016 5712 0822.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0005",
+    "domain": "banking",
+    "text": "Please update my bank KYC with Aadhaar number 3849 5931 0345 for verification.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "3849 5931 0345",
+        "start": 46,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0332",
+    "domain": "general_technical",
+    "text": "Explain how the Verhoeff checksum algorithm uses dihedral group D5 permutation tables. (Query variation 37)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0121",
+    "domain": "ecommerce_inventory",
+    "text": "Product catalog SKU code TMUKO9254H added to electronics inventory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0045",
+    "domain": "logistics_and_ops",
+    "text": "Diagnostic blood test tube barcode ID 9317 2788 9578 processed in laboratory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0094",
+    "domain": "finance_tax",
+    "text": "For high value transaction, submit PAN card TSCHW5906A as required by Income Tax.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "TSCHW5906A",
+        "start": 44,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0108",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: CKGKO7038V.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0100",
+    "domain": "finance_tax",
+    "text": "Vendor invoice submitted under company PAN WCJTS5847W.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "WCJTS5847W",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0219",
+    "domain": "telecom_contact",
+    "text": "Customer support executive can reach me on +91-77086-68826.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-77086-68826",
+        "start": 43,
+        "end": 58,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0262",
+    "domain": "communication",
+    "text": "Password reset link has been dispatched to vikram.rao98@outlook.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "vikram.rao98@outlook.com",
+        "start": 43,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0093",
+    "domain": "finance_tax",
+    "text": "For high value transaction, submit PAN card GRHFX2480N as required by Income Tax.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "GRHFX2480N",
+        "start": 44,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0004",
+    "domain": "identity",
+    "text": "Patient presented Aadhaar 3615 5940 7819 at hospital admission desk.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "3615 5940 7819",
+        "start": 26,
+        "end": 40,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0197",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 4842 1993 3085.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0217",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone 08408926870 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "08408926870",
+        "start": 45,
+        "end": 56,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0315",
+    "domain": "general_technical",
+    "text": "How does transformer self-attention scale with context length? (Query variation 20)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0327",
+    "domain": "general_technical",
+    "text": "Write a Python function to compute the shortest path using Dijkstra's algorithm. (Query variation 32)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0029",
+    "domain": "banking",
+    "text": "Please update my bank KYC with Aadhaar number 9849 8084 1241 for verification.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "9849 8084 1241",
+        "start": 46,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0230",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone 7984546156.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "7984546156",
+        "start": 53,
+        "end": 63,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0312",
+    "domain": "general_technical",
+    "text": "Write a Python function to compute the shortest path using Dijkstra's algorithm. (Query variation 17)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0062",
+    "domain": "logistics_and_ops",
+    "text": "Transaction reference code 8444 3135 1824 was generated for payment gateway.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0310",
+    "domain": "general_technical",
+    "text": "What is the time complexity of quicksort in the worst case versus average case?",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0076",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN ICEBW9117J.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "ICEBW9117J",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0101",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN AVKPS1803T.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "AVKPS1803T",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0322",
+    "domain": "general_technical",
+    "text": "How does gradient boosting differ from random forest ensemble methods? (Query variation 27)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0131",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: CHFXR1430T.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0162",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 4532 5153 1952 0587.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 5153 1952 0587",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0231",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number +91 7410166687.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91 7410166687",
+        "start": 40,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0053",
+    "domain": "logistics_and_ops",
+    "text": "Bank internal audit batch ID 2003 3092 3275 scheduled for reconciliation.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0078",
+    "domain": "finance_tax",
+    "text": "Client permanent account number WVAJO7770B recorded for mutual fund KYC.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "WVAJO7770B",
+        "start": 32,
+        "end": 42,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0007",
+    "domain": "identity",
+    "text": "Employee onboarding form submitted with Aadhaar 3928 3276 4832 by candidate.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "3928 3276 4832",
+        "start": 48,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0309",
+    "domain": "general_technical",
+    "text": "Explain the role of Docker containers in modern continuous integration pipelines.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0156",
+    "domain": "banking_payments",
+    "text": "Auto-debit setup requested on credit card 4532 3750 6068 5364 for monthly insurance.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 3750 6068 5364",
+        "start": 42,
+        "end": 61,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0164",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 4111 4868 7403 4506.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 4868 7403 4506",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0154",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 5105 4688 6239 2406.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 4688 6239 2406",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0318",
+    "domain": "general_technical",
+    "text": "What is the mathematical definition of Luhn mod 10 formula used in payment cards? (Query variation 23)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0170",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 5424 8565 4310 2786.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5424 8565 4310 2786",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0022",
+    "domain": "identity",
+    "text": "Patient presented Aadhaar 2132 6773 6029 at hospital admission desk.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "2132 6773 6029",
+        "start": 26,
+        "end": 40,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0282",
+    "domain": "travel_identity",
+    "text": "Visa processing application submitted with Indian Passport W4796603.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "W4796603",
+        "start": 59,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0071",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN TOHCO5982W.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "TOHCO5982W",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0271",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport E5342661 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "E5342661",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0266",
+    "domain": "communication",
+    "text": "Send the loan approval sanction letter to vikram.rao56@wipro.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "vikram.rao56@wipro.com",
+        "start": 42,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0209",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone +91 9286790874 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91 9286790874",
+        "start": 45,
+        "end": 59,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0243",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to rajesh.kumar10@gmail.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "rajesh.kumar10@gmail.com",
+        "start": 42,
+        "end": 66,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0190",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 0551 6940 9746.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0215",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone +91 9903067383.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91 9903067383",
+        "start": 53,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0151",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 5105 3322 1418 8807.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 3322 1418 8807",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0032",
+    "domain": "identity",
+    "text": "Submit proof of identity using Aadhaar 9868 0112 8059 for new SIM connection.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "9868 0112 8059",
+        "start": 39,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0206",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone +91-77279-56878.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-77279-56878",
+        "start": 53,
+        "end": 68,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0026",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 2916 9985 4357 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "2916 9985 4357",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0214",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number +91 8310690331.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91 8310690331",
+        "start": 40,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0056",
+    "domain": "logistics_and_ops",
+    "text": "Database migration sequence ID: 9651 8506 7164.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0229",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone +91-88408-62118.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-88408-62118",
+        "start": 53,
+        "end": 68,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0277",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport D5611254 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "D5611254",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0158",
+    "domain": "banking_payments",
+    "text": "Auto-debit setup requested on credit card 5105 9010 4328 9869 for monthly insurance.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 9010 4328 9869",
+        "start": 42,
+        "end": 61,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0337",
+    "domain": "general_technical",
+    "text": "How does gradient boosting differ from random forest ensemble methods? (Query variation 42)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0303",
+    "domain": "general_technical",
+    "text": "What is the mathematical definition of Luhn mod 10 formula used in payment cards?",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0278",
+    "domain": "travel_identity",
+    "text": "Foreign remittance form requires passport identification R4875717.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "R4875717",
+        "start": 57,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0237",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at amit.patel55@tcs.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "amit.patel55@tcs.com",
+        "start": 52,
+        "end": 72,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0259",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at amit.patel89@infosys.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "amit.patel89@infosys.com",
+        "start": 52,
+        "end": 76,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0090",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN NLSBU3529C.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "NLSBU3529C",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0113",
+    "domain": "ecommerce_inventory",
+    "text": "Product catalog SKU code PSXKP7686I added to electronics inventory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0252",
+    "domain": "communication",
+    "text": "Diagnostic lab reports will be emailed to priya.sharma44@tcs.com within 24 hours.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "priya.sharma44@tcs.com",
+        "start": 42,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0253",
+    "domain": "communication",
+    "text": "Send the loan approval sanction letter to vikram.rao28@wipro.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "vikram.rao28@wipro.com",
+        "start": 42,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0157",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 4111 3051 5220 4724.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 3051 5220 4724",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0227",
+    "domain": "telecom_contact",
+    "text": "Customer support executive can reach me on 6006231203.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "6006231203",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0145",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 4111 4119 9867 9804.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 4119 9867 9804",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0136",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 5105 4381 5614 9788.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 4381 5614 9788",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0018",
+    "domain": "identity",
+    "text": "Submit proof of identity using Aadhaar 2310 5183 4737 for new SIM connection.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "2310 5183 4737",
+        "start": 39,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0037",
+    "domain": "logistics_and_ops",
+    "text": "B2B GST invoice document reference number: 9501 4294 0197.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0174",
+    "domain": "manufacturing_serials",
+    "text": "Telecommunications optic fiber serial unit ID: 8901 5782 9114 6780.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0344",
+    "domain": "general_technical",
+    "text": "What are the primary differences between SQL and NoSQL database architectures? (Query variation 49)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0035",
+    "domain": "identity",
+    "text": "My UIDAI Aadhaar number is 5421 6073 3758. Please link it to my savings account.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "5421 6073 3758",
+        "start": 27,
+        "end": 41,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0305",
+    "domain": "general_technical",
+    "text": "What are the ACID guarantees in transactional relational database management systems?",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0199",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 7734 5401 9387.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0098",
+    "domain": "finance_tax",
+    "text": "Vendor invoice submitted under company PAN XMHJF2210O.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "XMHJF2210O",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0036",
+    "domain": "logistics_and_ops",
+    "text": "Database migration sequence ID: 4303 6541 4586.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0077",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN VOLTI6296D.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "VOLTI6296D",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0095",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN IBJBE5000Q.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "IBJBE5000Q",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0270",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at neha.reddy62@gmail.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "neha.reddy62@gmail.com",
+        "start": 52,
+        "end": 74,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0320",
+    "domain": "general_technical",
+    "text": "What are the ACID guarantees in transactional relational database management systems? (Query variation 25)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0027",
+    "domain": "banking",
+    "text": "Please update my bank KYC with Aadhaar number 6624 7510 7991 for verification.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "6624 7510 7991",
+        "start": 46,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0301",
+    "domain": "general_technical",
+    "text": "Provide a recipe for authentic South Indian filter coffee with chicory ratio.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0188",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 0025 7872 9829.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0023",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 2647 4687 2347 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "2647 4687 2347",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0099",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN ZHZAO5949G.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "ZHZAO5949G",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0059",
+    "domain": "logistics_and_ops",
+    "text": "Bank internal audit batch ID 6273 5454 9488 scheduled for reconciliation.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0019",
+    "domain": "identity",
+    "text": "My UIDAI Aadhaar number is 4997 3763 1163. Please link it to my savings account.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "4997 3763 1163",
+        "start": 27,
+        "end": 41,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0333",
+    "domain": "general_technical",
+    "text": "What is the mathematical definition of Luhn mod 10 formula used in payment cards? (Query variation 38)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0268",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at neha.reddy13@outlook.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "neha.reddy13@outlook.com",
+        "start": 52,
+        "end": 76,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0178",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 2992 2995 9005.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0285",
+    "domain": "travel_identity",
+    "text": "Foreign remittance form requires passport identification N2557924.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "N2557924",
+        "start": 57,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0221",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone +91-63983-73540.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-63983-73540",
+        "start": 53,
+        "end": 68,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0319",
+    "domain": "general_technical",
+    "text": "How do convolutional neural networks detect edges and textures in images? (Query variation 24)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0210",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number +91 8039106518.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91 8039106518",
+        "start": 40,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0088",
+    "domain": "finance_tax",
+    "text": "Client permanent account number GUBLW7246M recorded for mutual fund KYC.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "GUBLW7246M",
+        "start": 32,
+        "end": 42,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0179",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 9439 6907 8445.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0228",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number +91 6997700886.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91 6997700886",
+        "start": 40,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0003",
+    "domain": "banking",
+    "text": "Please update my bank KYC with Aadhaar number 9940 2654 2353 for verification.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "9940 2654 2353",
+        "start": 46,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0114",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: RFLQL2627V.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0175",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 9125 1778 5285.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0133",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code OKDDC9691G arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0058",
+    "domain": "logistics_and_ops",
+    "text": "Diagnostic blood test tube barcode ID 4147 3799 6500 processed in laboratory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0152",
+    "domain": "banking_payments",
+    "text": "Payment authorized using corporate Visa card 5424 9622 2927 0655.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5424 9622 2927 0655",
+        "start": 45,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0034",
+    "domain": "identity",
+    "text": "Tax deduction records reference citizen Aadhaar 8923 2260 2561 for subsidy transfer.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "8923 2260 2561",
+        "start": 48,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0020",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 8670 1065 1335 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "8670 1065 1335",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0123",
+    "domain": "ecommerce_inventory",
+    "text": "Error debug code WLCYC2323K returned by API gateway server.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0055",
+    "domain": "logistics_and_ops",
+    "text": "B2B GST invoice document reference number: 7631 9314 9193.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0267",
+    "domain": "communication",
+    "text": "Password reset link has been dispatched to sunita.verma85@tcs.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "sunita.verma85@tcs.com",
+        "start": 43,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0330",
+    "domain": "general_technical",
+    "text": "How does transformer self-attention scale with context length? (Query variation 35)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0181",
+    "domain": "manufacturing_serials",
+    "text": "Telecommunications optic fiber serial unit ID: 8901 2555 6258 8159.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0275",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport J4888993 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "J4888993",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0295",
+    "domain": "travel_identity",
+    "text": "Foreign remittance form requires passport identification J6171339.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "J6171339",
+        "start": 57,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0110",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code QYIQU2035U arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0060",
+    "domain": "logistics_and_ops",
+    "text": "B2B GST invoice document reference number: 4136 7837 7703.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0194",
+    "domain": "manufacturing_serials",
+    "text": "Telecommunications optic fiber serial unit ID: 8901 8549 7334 8434.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0334",
+    "domain": "general_technical",
+    "text": "How do convolutional neural networks detect edges and textures in images? (Query variation 39)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0186",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 8358 4168 7845.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0079",
+    "domain": "finance_tax",
+    "text": "Vendor invoice submitted under company PAN NQMLY1845G.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "NQMLY1845G",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0161",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 4532 8888 8067 0655.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 8888 8067 0655",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0102",
+    "domain": "finance_tax",
+    "text": "Client permanent account number VXUFT6772H recorded for mutual fund KYC.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "VXUFT6772H",
+        "start": 32,
+        "end": 42,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0014",
+    "domain": "identity",
+    "text": "Submit proof of identity using Aadhaar 2957 0154 3034 for new SIM connection.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "2957 0154 3034",
+        "start": 39,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0257",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at sunita.verma35@outlook.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "sunita.verma35@outlook.com",
+        "start": 52,
+        "end": 78,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0167",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 4111 7962 7570 5961.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 7962 7570 5961",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0304",
+    "domain": "general_technical",
+    "text": "How do convolutional neural networks detect edges and textures in images?",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0171",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 8144 7394 7315.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0191",
+    "domain": "manufacturing_serials",
+    "text": "International shipping container tracking barcode: 8901 0972 8962 3093.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0043",
+    "domain": "logistics_and_ops",
+    "text": "Database migration sequence ID: 4200 3791 7693.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0129",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: RKWXX1842J.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0185",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 8016 2456 5060.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0293",
+    "domain": "travel_identity",
+    "text": "Visa processing application submitted with Indian Passport T2914858.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "T2914858",
+        "start": 59,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0141",
+    "domain": "banking_payments",
+    "text": "Payment authorized using corporate Visa card 5105 8164 5352 1819.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 8164 5352 1819",
+        "start": 45,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0082",
+    "domain": "finance_tax",
+    "text": "Vendor invoice submitted under company PAN ZXLCU3522P.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "ZXLCU3522P",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0155",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 4111 8181 4124 7828.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 8181 4124 7828",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0340",
+    "domain": "general_technical",
+    "text": "What is the time complexity of quicksort in the worst case versus average case? (Query variation 45)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0104",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN ILPHC5835K.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "ILPHC5835K",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0286",
+    "domain": "travel_identity",
+    "text": "Visa processing application submitted with Indian Passport V2251341.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "V2251341",
+        "start": 59,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0001",
+    "domain": "banking",
+    "text": "Please update my bank KYC with Aadhaar number 3043 3218 1964 for verification.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "3043 3218 1964",
+        "start": 46,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0234",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone 9142939685.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "9142939685",
+        "start": 53,
+        "end": 63,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0226",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number +91 9725228728.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91 9725228728",
+        "start": 40,
+        "end": 54,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0081",
+    "domain": "finance_tax",
+    "text": "Client permanent account number USIPR7684C recorded for mutual fund KYC.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "USIPR7684C",
+        "start": 32,
+        "end": 42,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0064",
+    "domain": "logistics_and_ops",
+    "text": "Bank internal audit batch ID 1824 0084 2715 scheduled for reconciliation.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0009",
+    "domain": "identity",
+    "text": "Patient presented Aadhaar 9672 4238 8497 at hospital admission desk.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "9672 4238 8497",
+        "start": 26,
+        "end": 40,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0236",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at rajesh.kumar44@gov.in.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "rajesh.kumar44@gov.in",
+        "start": 52,
+        "end": 73,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0051",
+    "domain": "logistics_and_ops",
+    "text": "B2B GST invoice document reference number: 1162 7204 6536.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0024",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 2980 5009 7888 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "2980 5009 7888",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0025",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 2812 1913 6196 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "2812 1913 6196",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0176",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 6801 8242 2533.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0249",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at amit.patel47@gmail.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "amit.patel47@gmail.com",
+        "start": 52,
+        "end": 74,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0067",
+    "domain": "logistics_and_ops",
+    "text": "Bank internal audit batch ID 4867 7496 4996 scheduled for reconciliation.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0173",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 2583 1323 7055.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0146",
+    "domain": "banking_payments",
+    "text": "Payment authorized using corporate Visa card 5424 5978 2071 5185.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5424 5978 2071 5185",
+        "start": 45,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0328",
+    "domain": "general_technical",
+    "text": "Summarize the main principles of the Digital Personal Data Protection Act 2023. (Query variation 33)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0307",
+    "domain": "general_technical",
+    "text": "How does gradient boosting differ from random forest ensemble methods?",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0254",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at priya.sharma45@wipro.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "priya.sharma45@wipro.com",
+        "start": 52,
+        "end": 76,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0109",
+    "domain": "ecommerce_inventory",
+    "text": "Product catalog SKU code PVYKV4830P added to electronics inventory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0342",
+    "domain": "general_technical",
+    "text": "Write a Python function to compute the shortest path using Dijkstra's algorithm. (Query variation 47)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0112",
+    "domain": "ecommerce_inventory",
+    "text": "Cargo container tracking code DGNWO7078V arrived at Mumbai port.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0204",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number +91-77454-99045.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-77454-99045",
+        "start": 40,
+        "end": 55,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0274",
+    "domain": "travel_identity",
+    "text": "Visa processing application submitted with Indian Passport W1965610.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "W1965610",
+        "start": 59,
+        "end": 67,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0033",
+    "domain": "identity",
+    "text": "My UIDAI Aadhaar number is 4620 4505 3315. Please link it to my savings account.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "4620 4505 3315",
+        "start": 27,
+        "end": 41,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0184",
+    "domain": "manufacturing_serials",
+    "text": "Telecommunications optic fiber serial unit ID: 8901 6873 3950 0477.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0235",
+    "domain": "telecom_contact",
+    "text": "Customer support executive can reach me on 6850163159.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "6850163159",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0302",
+    "domain": "general_technical",
+    "text": "Explain how the Verhoeff checksum algorithm uses dihedral group D5 permutation tables.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0002",
+    "domain": "banking",
+    "text": "Kindly verify customer Aadhaar card 2133 8908 3863 before sanctioning the personal loan.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "2133 8908 3863",
+        "start": 36,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0168",
+    "domain": "banking_payments",
+    "text": "Auto-debit setup requested on credit card 4532 1658 2029 7026 for monthly insurance.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 1658 2029 7026",
+        "start": 42,
+        "end": 61,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0250",
+    "domain": "communication",
+    "text": "Password reset link has been dispatched to amit.patel81@gmail.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "amit.patel81@gmail.com",
+        "start": 43,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0233",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone +91-80148-90250.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-80148-90250",
+        "start": 53,
+        "end": 68,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0189",
+    "domain": "manufacturing_serials",
+    "text": "Telecommunications optic fiber serial unit ID: 8901 5269 4958 8877.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0143",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 5105 7997 9955 2716.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 7997 9955 2716",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0323",
+    "domain": "general_technical",
+    "text": "Write an SQL query to find employees earning more than the department average salary. (Query variation 28)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0207",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone +91-68785-19108.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-68785-19108",
+        "start": 53,
+        "end": 68,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0048",
+    "domain": "logistics_and_ops",
+    "text": "Warehouse container asset tag 3316 6587 6038 dispatched from Bangalore depot.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0039",
+    "domain": "logistics_and_ops",
+    "text": "Database migration sequence ID: 9356 1595 1485.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0232",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone +91-71765-91803 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "+91-71765-91803",
+        "start": 45,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0193",
+    "domain": "manufacturing_serials",
+    "text": "Telecommunications optic fiber serial unit ID: 8901 2838 5786 5277.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0213",
+    "domain": "telecom_contact",
+    "text": "Doctor's clinic contacted patient at emergency phone 06478686337.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "06478686337",
+        "start": 53,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0138",
+    "domain": "banking_payments",
+    "text": "Auto-debit setup requested on credit card 4532 0762 2683 8851 for monthly insurance.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 0762 2683 8851",
+        "start": 42,
+        "end": 61,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0296",
+    "domain": "general_technical",
+    "text": "Explain the difference between synchronous and asynchronous execution in Node.js.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0073",
+    "domain": "finance_tax",
+    "text": "Vendor invoice submitted under company PAN PAFGS1339Y.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "PAFGS1339Y",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0251",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at sunita.verma31@outlook.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "sunita.verma31@outlook.com",
+        "start": 52,
+        "end": 78,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0202",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone 7742054932 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "7742054932",
+        "start": 45,
+        "end": 55,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0127",
+    "domain": "ecommerce_inventory",
+    "text": "Product catalog SKU code IGYZC2494C added to electronics inventory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0165",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 4111 1566 7652 7755.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 1566 7652 7755",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0075",
+    "domain": "finance_tax",
+    "text": "Vendor invoice submitted under company PAN ZLVCP6700N.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "ZLVCP6700N",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0128",
+    "domain": "ecommerce_inventory",
+    "text": "Software license key activation segment: LTJMR1982S.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0068",
+    "domain": "logistics_and_ops",
+    "text": "Warehouse container asset tag 2334 1232 8123 dispatched from Bangalore depot.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0065",
+    "domain": "logistics_and_ops",
+    "text": "Warehouse container asset tag 5777 5204 7113 dispatched from Bangalore depot.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0142",
+    "domain": "banking_payments",
+    "text": "Payment authorized using corporate Visa card 4111 5231 2432 9219.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 5231 2432 9219",
+        "start": 45,
+        "end": 64,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0336",
+    "domain": "general_technical",
+    "text": "Describe the TCP three-way handshake process including SYN, SYN-ACK, and ACK flags. (Query variation 41)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0211",
+    "domain": "telecom_contact",
+    "text": "Delivery driver contacted customer via phone 9046226567 at gate.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "9046226567",
+        "start": 45,
+        "end": 55,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0070",
+    "domain": "logistics_and_ops",
+    "text": "Bank internal audit batch ID 4618 3242 1026 scheduled for reconciliation.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0049",
+    "domain": "logistics_and_ops",
+    "text": "Warehouse container asset tag 1967 0546 6887 dispatched from Bangalore depot.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0264",
+    "domain": "communication",
+    "text": "HR sent the employment offer letter to candidate at vikram.rao98@infosys.com.",
+    "expected_type": "EMAIL_ADDRESS",
+    "ground_truth_entities": [
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "text": "vikram.rao98@infosys.com",
+        "start": 52,
+        "end": 76,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0137",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 4532 3690 0343 2448.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 3690 0343 2448",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0294",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport R9361340 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "R9361340",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0149",
+    "domain": "banking_payments",
+    "text": "Refund credited back to original payment card 4111 1925 4629 1488.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 1925 4629 1488",
+        "start": 46,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0150",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 4111 2816 8505 4235.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4111 2816 8505 4235",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0166",
+    "domain": "banking_payments",
+    "text": "Customer dispute filed for unauthorized transaction on card 4532 6169 2845 1154.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "4532 6169 2845 1154",
+        "start": 60,
+        "end": 79,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0087",
+    "domain": "finance_tax",
+    "text": "Income tax refund of Rs. 14,500 processed for PAN TJYFW4912S.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "TJYFW4912S",
+        "start": 50,
+        "end": 60,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0276",
+    "domain": "travel_identity",
+    "text": "Immigration desk verified passenger passport M7798250 at Mumbai Airport.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "M7798250",
+        "start": 45,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0306",
+    "domain": "general_technical",
+    "text": "Describe the TCP three-way handshake process including SYN, SYN-ACK, and ACK flags.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0144",
+    "domain": "banking_payments",
+    "text": "Auto-debit setup requested on credit card 5105 4490 5814 7705 for monthly insurance.",
+    "expected_type": "CREDIT_CARD",
+    "ground_truth_entities": [
+      {
+        "entity_type": "CREDIT_CARD",
+        "text": "5105 4490 5814 7705",
+        "start": 42,
+        "end": 61,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0273",
+    "domain": "travel_identity",
+    "text": "Foreign remittance form requires passport identification M9911352.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "M9911352",
+        "start": 57,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0345",
+    "domain": "general_technical",
+    "text": "How does transformer self-attention scale with context length? (Query variation 50)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0292",
+    "domain": "travel_identity",
+    "text": "Foreign remittance form requires passport identification J4842797.",
+    "expected_type": "PASSPORT_IN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PASSPORT_IN",
+        "text": "J4842797",
+        "start": 57,
+        "end": 65,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0031",
+    "domain": "identity",
+    "text": "Employee onboarding form submitted with Aadhaar 6016 4005 2420 by candidate.",
+    "expected_type": "AADHAAR",
+    "ground_truth_entities": [
+      {
+        "entity_type": "AADHAAR",
+        "text": "6016 4005 2420",
+        "start": 48,
+        "end": 62,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0338",
+    "domain": "general_technical",
+    "text": "Write an SQL query to find employees earning more than the department average salary. (Query variation 43)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0106",
+    "domain": "ecommerce_inventory",
+    "text": "Product catalog SKU code GVMSX6549Z added to electronics inventory.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0072",
+    "domain": "finance_tax",
+    "text": "Vendor invoice submitted under company PAN YNMCT1653N.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "YNMCT1653N",
+        "start": 43,
+        "end": 53,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0316",
+    "domain": "general_technical",
+    "text": "Provide a recipe for authentic South Indian filter coffee with chicory ratio. (Query variation 21)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0085",
+    "domain": "finance_tax",
+    "text": "Demat account opening request received with PAN card IUGPJ5891S.",
+    "expected_type": "PAN",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PAN",
+        "text": "IUGPJ5891S",
+        "start": 53,
+        "end": 63,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0220",
+    "domain": "telecom_contact",
+    "text": "Please send the OTP to my mobile number 7517518304.",
+    "expected_type": "PHONE_NUMBER",
+    "ground_truth_entities": [
+      {
+        "entity_type": "PHONE_NUMBER",
+        "text": "7517518304",
+        "start": 40,
+        "end": 50,
+        "sensitive": true
+      }
+    ]
+  },
+  {
+    "id": "eval_0324",
+    "domain": "general_technical",
+    "text": "Explain the role of Docker containers in modern continuous integration pipelines. (Query variation 29)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0313",
+    "domain": "general_technical",
+    "text": "Summarize the main principles of the Digital Personal Data Protection Act 2023. (Query variation 18)",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  },
+  {
+    "id": "eval_0180",
+    "domain": "manufacturing_serials",
+    "text": "Factory manufactured electronic board sequence: 8901 6471 0276 7735.",
+    "expected_type": "NONE",
+    "ground_truth_entities": []
+  }
+]

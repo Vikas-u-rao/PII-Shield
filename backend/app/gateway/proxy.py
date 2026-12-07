@@ -5,7 +5,6 @@ Follows PIIShield_Spec_v2.md §2, §5, §6, §7.
 """
 
 import uuid
-import re
 from typing import List, Tuple, Optional
 from datetime import datetime, timezone
 
@@ -17,7 +16,7 @@ from app.consolidation.precedence import consolidate_entities
 from app.policy.engine import PolicyEngine
 from app.policy.models import PolicyAction
 from app.anonymization.pseudonymizer import Pseudonymizer, PIIPolicyBlockedException
-from app.response.depseudonymizer import DePseudonymizer
+from app.response.depseudonymizer import DePseudonymizer, TOKEN_PATTERN
 from app.response.response_scanner import ResponseScanner
 from app.response.classifier import ResponseClassifier, ResponsePIICategory
 from app.audit.models import AuditRecord
@@ -134,12 +133,21 @@ class GatewayProxy:
 
         try:
             # 1. Response Detection & Scanning (§7: must happen BEFORE restoration)
-            detected_in_response = self.response_scanner.scan_response(llm_response_text)
+            # Reserved tokens are placeholders, not raw PII. Blank them with a
+            # same-length, non-whitespace filler before scanning so the NER pass
+            # cannot misclassify part of a token (e.g. "PII_PERSON_01⟧") as newly
+            # generated PII and mask over it before restoration. Length is
+            # preserved, so every detected offset still maps to the original text.
+            token_matches = list(TOKEN_PATTERN.finditer(llm_response_text))
+            active_tokens = [match.group(0) for match in token_matches]
+            scan_text = TOKEN_PATTERN.sub(
+                lambda match: "#" * (match.end() - match.start()),
+                llm_response_text,
+            )
+            detected_in_response = self.response_scanner.scan_response(scan_text)
 
             # 2. Response PII Classification (§1)
             classifier = ResponseClassifier(session_id=session_id)
-            # Find active tokens in response
-            active_tokens = re.findall(r"⟦PII_[A-Z_]+_\d{2}⟧", llm_response_text)
 
             # Collect entities that need response-side policy enforcement (§1)
             entities_to_mask: List[Tuple[RawDetectedEntity, PolicyAction]] = []

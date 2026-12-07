@@ -114,6 +114,42 @@ def test_response_scanner_detects_entities():
 
 
 # -----------------------------------------------------------------------------
+# 4b. Reserved Token Restoration Regression (§7)
+# -----------------------------------------------------------------------------
+def test_outbound_restores_reserved_token_instead_of_masking_it():
+    """
+    The NER pass can detect a sub-span inside a reserved token
+    (e.g. "PII_PERSON_01⟧" as PERSON). That must not be treated as newly
+    generated PII, otherwise the token is masked before restoration and the
+    client receives ⟦[MASKED_PERSON] instead of the real value.
+    """
+    from datetime import datetime, timedelta, timezone
+    from app.gateway.proxy import GatewayProxy
+    from app.anonymization.pseudonymizer import _GLOBAL_STORE
+
+    session_id = "session_token_restore_regression"
+    token = "⟦PII_PERSON_01⟧"
+    _GLOBAL_STORE.store_mapping(
+        session_id=session_id,
+        token=token,
+        entity_type="PERSON",
+        raw_value="Rohan Sharma",
+        expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
+    )
+
+    gateway = GatewayProxy()
+    result = asyncio.run(
+        gateway.process_outbound(
+            session_id=session_id,
+            client_id="client_regression",
+            llm_response_text=f"Regarding {token}, the request is verified.",
+        )
+    )
+
+    assert result == "Regarding Rohan Sharma, the request is verified."
+
+
+# -----------------------------------------------------------------------------
 # 5. Response-Side Policy Enforcement for Generated PII (§1)
 # -----------------------------------------------------------------------------
 def test_response_generated_pii_classified_correctly():

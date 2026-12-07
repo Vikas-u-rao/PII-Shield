@@ -13,7 +13,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# Python build artifacts under lib/ (e.g. setuptools' lib/pythonX.Y/site-packages)
+# are already covered by venv/.venv/env below. Do NOT ignore frontend/src/lib/.
 lib64/
 parts/
 sdist/

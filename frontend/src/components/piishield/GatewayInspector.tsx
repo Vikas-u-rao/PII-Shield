@@ -112,6 +112,7 @@ export function GatewayInspector({
   prompt,
   setPrompt,
   result,
+  error,
   running,
   onDispatch,
   onReset,
@@ -121,6 +122,7 @@ export function GatewayInspector({
   prompt: string;
   setPrompt: (v: string) => void;
   result: SimulationResult | null;
+  error: string | null;
   running: boolean;
   onDispatch: () => void;
   onReset: () => void;
@@ -140,9 +142,11 @@ export function GatewayInspector({
           <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5">
             <button
               type="button"
+              disabled={running}
               onClick={() => setIsLive(false)}
               className={cn(
                 "rounded-md px-2.5 py-1 text-xs font-medium transition-all",
+                "disabled:cursor-not-allowed disabled:opacity-50",
                 !isLive
                   ? "bg-white text-slate-900 shadow-xs"
                   : "text-slate-500 hover:text-slate-800",
@@ -152,9 +156,11 @@ export function GatewayInspector({
             </button>
             <button
               type="button"
+              disabled={running}
               onClick={() => setIsLive(true)}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all",
+                "disabled:cursor-not-allowed disabled:opacity-50",
                 isLive
                   ? "bg-emerald-600 text-white shadow-xs"
                   : "text-slate-500 hover:text-slate-800",
@@ -177,9 +183,11 @@ export function GatewayInspector({
                 <button
                   key={p.id}
                   type="button"
+                  disabled={running}
                   onClick={() => setPrompt(p.prompt)}
                   className={cn(
                     "rounded-lg border px-3 py-2 text-left text-xs font-medium transition-all",
+                    "disabled:cursor-not-allowed disabled:opacity-50",
                     selected
                       ? "border-indigo-300 bg-indigo-50 text-indigo-700"
                       : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
@@ -201,6 +209,7 @@ export function GatewayInspector({
             id="gateway-prompt"
             value={prompt}
             maxLength={4000}
+            disabled={running}
             onChange={(e) => setPrompt(e.target.value)}
             spellCheck={false}
             placeholder="Enter a prompt containing Indian PII (Aadhaar, PAN, phone, card)..."
@@ -208,7 +217,7 @@ export function GatewayInspector({
           />
           <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
             <span className="font-mono">{prompt.length.toLocaleString()} / 4,000</span>
-            <span>{isLive ? "Calls FastAPI on localhost:8000" : "Deterministic local demo"}</span>
+            <span>{isLive ? "Calls the live PIIShield gateway" : "Deterministic local demo"}</span>
           </div>
         </div>
 
@@ -291,7 +300,19 @@ export function GatewayInspector({
 
         {/* Content */}
         <div className="min-h-[340px] flex-1 overflow-auto">
-          {!result ? (
+          {!result && error ? (
+            <div className="p-5" role="alert">
+              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-5">
+                <div className="flex items-center gap-2.5 text-rose-700">
+                  <ShieldAlert className="size-5 shrink-0" />
+                  <span className="text-sm font-bold tracking-tight">
+                    Request was not verified
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">{error}</p>
+              </div>
+            </div>
+          ) : !result ? (
             <EmptyState
               icon={<Send className="size-5" />}
               title="Ready to inspect a request"
@@ -348,6 +369,11 @@ export function GatewayInspector({
             </div>
           ) : (
             <div className="overflow-auto">
+              {result.isLive && result.telemetry.length === 0 && (
+                <p className="px-5 py-4 text-sm text-slate-500">
+                  Detector telemetry was not included in the live gateway response.
+                </p>
+              )}
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="border-b border-border bg-slate-50/80">

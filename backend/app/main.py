@@ -1,8 +1,10 @@
 from dotenv import load_dotenv
 load_dotenv()
 
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.db.database import Base, engine
 from app.db import models  # Ensure all SQLAlchemy models are registered
@@ -39,3 +41,10 @@ async def health_check():
 app.include_router(proxy_router, prefix="/api/v1/proxy", tags=["Proxy Gateway"])
 app.include_router(admin_router, prefix="/api/v1/admin", tags=["Admin"])
 app.include_router(analytics_router, prefix="/api/v1/analytics", tags=["Analytics & Audit"])
+
+# Serve the built React dashboard when present (single-container production deploy).
+# Local development keeps using the Vite dev server, so this mount is skipped
+# when the static build directory does not exist.
+_frontend_dist = Path(__file__).resolve().parent.parent / "static"
+if _frontend_dist.is_dir():
+    app.mount("/", StaticFiles(directory=_frontend_dist, html=True), name="frontend")

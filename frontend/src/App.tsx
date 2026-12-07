@@ -11,6 +11,12 @@ import { PRESETS, simulate, type SimulationResult } from "./lib/piishield/mock-d
 import { cn } from "./lib/utils";
 import { Shield } from "lucide-react";
 
+// Same-origin in production (FastAPI serves the built UI); keep the local
+// dev server talking to the FastAPI port as before.
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ??
+  (import.meta.env.DEV ? "http://localhost:8000" : "");
+
 type NavTab = "gateway" | "how-it-works" | "policy" | "audit" | "linkage" | "ablation";
 
 const TABS: { id: NavTab; label: string }[] = [
@@ -27,6 +33,7 @@ export default function App() {
   const [selectedGuideStage, setSelectedGuideStage] = useState<number>(0);
   const [prompt, setPrompt] = useState(PRESETS[0].prompt);
   const [result, setResult] = useState<SimulationResult | null>(null);
+  const [dispatchError, setDispatchError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
   const [isLive, setIsLive] = useState(false);
   const [activeStage, setActiveStage] = useState<number>(-1);
@@ -34,14 +41,32 @@ export default function App() {
 
   const handleReset = useCallback(() => {
     setResult(null);
+    setDispatchError(null);
+    setActiveStage(-1);
+    setHaltedStage(null);
+  }, []);
+
+  const handlePromptChange = useCallback((nextPrompt: string) => {
+    setPrompt(nextPrompt);
+    setResult(null);
+    setDispatchError(null);
     setActiveStage(-1);
     setHaltedStage(null);
   }, []);
 
   const handleDispatch = useCallback(async () => {
     if (!prompt.trim() || running) return;
+    if (!isLive && !PRESETS.some((preset) => preset.prompt === prompt)) {
+      setResult(null);
+      setDispatchError(
+        "Simulation mode only supports the sample prompts. Select a sample or switch to Live for a custom prompt.",
+      );
+      return;
+    }
 
     setRunning(true);
+    setResult(null);
+    setDispatchError(null);
     setHaltedStage(null);
 
     if (isLive) {
@@ -56,7 +81,7 @@ export default function App() {
         await new Promise((r) => setTimeout(r, 150));
         setActiveStage(4);
 
-        const response = await fetch("http://localhost:8000/api/v1/proxy/chat/completions", {
+        const response = await fetch(`${API_BASE_URL}/api/v1/proxy/chat/completions`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -112,24 +137,39 @@ export default function App() {
         setActiveStage(9);
 
         const data = await response.json();
-        const restoredContent = data.response || "";
-        const rawModelContent = data.raw_llm_response || restoredContent;
+        const restoredContent =
+          typeof data.response === "string" ? data.response : null;
+        const sanitizedMessages = data.sanitized_messages;
         const scrubbedContent =
-          data.sanitized_messages?.[data.sanitized_messages.length - 1]?.content || prompt;
-        const sim = simulate(prompt);
+          Array.isArray(sanitizedMessages) &&
+          typeof sanitizedMessages[sanitizedMessages.length - 1]?.content === "string"
+            ? sanitizedMessages[sanitizedMessages.length - 1].content
+            : null;
+        if (restoredContent === null || scrubbedContent === null) {
+          throw new Error("Gateway response did not contain the expected results.");
+        }
+        const rawModelContent =
+          typeof data.raw_llm_response === "string"
+            ? data.raw_llm_response
+            : restoredContent;
         setResult({
           kind: "forwarded",
-          requestId: data.session_id || `req_${Math.random().toString(36).substring(2, 8)}`,
+          requestId:
+            typeof data.session_id === "string"
+              ? data.session_id
+              : `req_${Math.random().toString(36).substring(2, 8)}`,
           scrubbed: scrubbedContent,
-          highlights: sim.highlights || [],
+          highlights: [],
           modelResponse: rawModelContent,
           outbound: restoredContent,
-          telemetry: sim.telemetry || [],
+          telemetry: [],
           isLive: true,
         });
-      } catch (err) {
-        console.warn("Live API failed, falling back to simulation:", err);
-        await runSimulationAnimation(prompt);
+      } catch {
+        setActiveStage(-1);
+        setDispatchError(
+          `No verified result came back from the live gateway. Check the connection to ${API_BASE_URL || window.location.origin} and try again.`,
+        );
       } finally {
         setRunning(false);
       }
@@ -219,8 +259,9 @@ export default function App() {
         {activeTab === "gateway" && (
           <GatewayInspector
             prompt={prompt}
-            setPrompt={setPrompt}
+            setPrompt={handlePromptChange}
             result={result}
+            error={dispatchError}
             running={running}
             onDispatch={handleDispatch}
             onReset={handleReset}

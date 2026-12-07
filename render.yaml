@@ -1,0 +1,39 @@
+# Render Blueprint — free public demo of the PIIShield gateway.
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repo -> Apply.
+#
+# One container serves both the React dashboard and the FastAPI gateway, so the
+# UI talks to the API on the same origin (no localhost, no CORS issues).
+#
+# Notes / limits of the Free plan:
+#   - 0.1 CPU, 512 MB RAM. The gateway uses ~230 MB, so it fits.
+#   - Spins down after 15 minutes without traffic; next request takes ~1 minute.
+#   - Ephemeral filesystem: the SQLite audit log resets on each spin-down.
+#     That is intentional for a demo, and avoids Render's free Postgres, which
+#     is deleted 30 days after creation.
+services:
+  - type: web
+    name: piishield
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      # Mock provider = deterministic responses, no API key, no cost.
+      # Swap to groq/openai and add the matching API key to use a real model.
+      - key: LLM_PROVIDER
+        value: mock
+      # Without this the app defaults to a local Postgres URL and fails to start.
+      - key: DATABASE_URL
+        value: sqlite:////app/demo.db
+      # Render generates 32 random bytes, which is exactly a valid Fernet key.
+      - key: PIISHIELD_VAULT_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      # Keep the container from downloading the 560 MB en_core_web_lg model.
+      - key: SPACY_MODEL
+        value: en_core_web_sm

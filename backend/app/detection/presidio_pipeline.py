@@ -5,15 +5,19 @@ Follows PIIShield_Spec_v2.md §3.
 """
 
 from typing import List
+import os
+
 from app.detection.models import RawDetectedEntity, DetectorTier, ValidationStatus
 from app.detection.india_recognizers import get_india_pattern_recognizers
 
 try:
     from presidio_analyzer import AnalyzerEngine
+    from presidio_analyzer.nlp_engine import NlpEngineProvider
     HAS_PRESIDIO = True
 except ImportError:
     HAS_PRESIDIO = False
     AnalyzerEngine = None
+    NlpEngineProvider = None
 
 
 class PresidioPipeline:
@@ -24,7 +28,21 @@ class PresidioPipeline:
         self.analyzer = None
 
         if HAS_PRESIDIO:
-            self.analyzer = AnalyzerEngine()
+            # Presidio's default model is en_core_web_lg, which would trigger a
+            # ~560 MB download on first startup if it is not installed. Pin the
+            # model that the image/local setup actually installs (en_core_web_sm)
+            # so container startup stays fast and offline-friendly.
+            model_name = os.getenv("SPACY_MODEL", "en_core_web_sm")
+            nlp_engine = NlpEngineProvider(
+                nlp_configuration={
+                    "nlp_engine_name": "spacy",
+                    "models": [{"lang_code": "en", "model_name": model_name}],
+                }
+            ).create_engine()
+            self.analyzer = AnalyzerEngine(
+                nlp_engine=nlp_engine,
+                supported_languages=["en"],
+            )
             # Register Indian recognizers
             for recognizer in get_india_pattern_recognizers():
                 self.analyzer.registry.add_recognizer(recognizer)
